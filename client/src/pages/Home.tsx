@@ -6,6 +6,7 @@ import { PHOTOS, IMAGES } from "@/lib/images";
 import { newsData, NEWS_CATEGORIES } from "@/lib/newsData";
 
 const PUBLISHED_IDS = [
+  "2026-12-aismiley-chatgpt-leader",
   "2026-07-kokuhaku-cosmetics-supervision",
   "2026-05-yamano-lecture",
   "2026-04-reborn-beauty-summit",

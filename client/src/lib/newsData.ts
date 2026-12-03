@@ -22,6 +22,20 @@ export const NEWS_CATEGORIES: Record<NewsCategory, string> = {
 
 export const newsData: NewsItem[] = [
   {
+    id: "2026-12-aismiley-chatgpt-leader",
+    date: "2026.12.03",
+    categories: ["ai"],
+    title: "河原田茉莉、AIsmiley CommunityのChatGPTリーダーに就任",
+    excerpt:
+      "ChatGPTに関する記事を毎月寄稿し、2027年からはAIsmiley Communityで毎月登壇する予定です。",
+    content:
+      "UNFRAMEの河原田茉莉が、株式会社アイスマイリーが運営する生成AIの実践コミュニティ「AIsmiley Community」のChatGPTリーダーに就任しました。\n\n今後は、ChatGPTに関する記事を毎月寄稿し、初めて使う方にもわかりやすく、基本操作や日々の仕事で使える具体的な活用法を紹介します。\n\nまた、2027年からは同コミュニティで毎月登壇する予定です。記事と登壇を通じて、参加者が自分の仕事でChatGPTを試すきっかけを届けていきます。",
+    source: {
+      label: "AIsmiley Communityの公式案内",
+      url: "https://aismiley.co.jp/ai_news/aismiley-community-launch/",
+    },
+  },
+  {
     id: "2026-07-kokuhaku-cosmetics-supervision",
     date: "2026.07.11",
     categories: ["beauty"],

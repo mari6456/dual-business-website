@@ -6,6 +6,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 // ニュースを公開するには newsData.ts に記事を追加してください
 // 現在公開中の記事: yamano-lecture など
 const PUBLISHED_IDS = [
+  "2026-12-aismiley-chatgpt-leader",
   "2026-07-kokuhaku-cosmetics-supervision",
   "2026-05-yamano-lecture",
   "2026-04-reborn-beauty-summit",
