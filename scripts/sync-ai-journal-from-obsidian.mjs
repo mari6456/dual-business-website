@@ -15,6 +15,7 @@ const categoryMap = {
   chatgpt: "chatgpt",
   google: "google",
   "other-ai": "other-ai",
+  tool: "other-ai",
 };
 
 function parseFrontmatter(markdown) {
@@ -105,7 +106,7 @@ function collectMarkdown(dir) {
 const items = [];
 for (const file of [...collectMarkdown(journalRoot), ...collectMarkdown(aismileyRoot)]) {
   const markdown = readFileSync(file, "utf8");
-  if (!/^(?:> )?- \[[xX]\] (?:🌐 )?HP(?:で|へ)公開する\s*$/m.test(markdown)) continue;
+  if (!/^(?:> )?- \[[xX]\] (?:🌐 )?HP(?:で|へ)公開する(?:[ \t]+✅[ \t]+\d{4}-\d{2}-\d{2})?[ \t]*\r?$/m.test(markdown)) continue;
   const { data, body } = parseFrontmatter(markdown);
   const category = categoryMap[data.news_category] || (file.startsWith(aismileyRoot) ? "chatgpt" : undefined);
   if (!category) throw new Error(`Invalid news_category in ${file}`);
@@ -127,7 +128,7 @@ for (const file of [...collectMarkdown(journalRoot), ...collectMarkdown(aismiley
     title,
     excerpt,
     content,
-    sources: parseSources(section(body, "公式情報")),
+    sources: parseSources(section(body, "公式情報") || section(body, "参考にした一次情報")),
   });
 }
 
