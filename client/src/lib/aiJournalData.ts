@@ -21,6 +21,29 @@ export const AI_JOURNAL_CATEGORIES: Record<AIJournalCategory, string> = {
 // Generated from checked Obsidian notes. Do not edit article data here.
 export const aiJournalData: AIJournalItem[] = [
   {
+    "id": "2026-12-06-dots-keep-secrets-out-of-chat",
+    "date": "2026.12.06",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "AIにログインを頼むとき、パスワードはチャットに貼らない",
+    "excerpt": "AIにサイト作業を頼むとき、パスワードやAPIキーをチャットに貼らず進める方法です。",
+    "content": "AIにサイトの作業を頼みたいけど、「ここでパスワードをチャットに入れていいのかな？」と迷うことがありますよね。私は、パスワードやAPIキーはチャットに貼らないでほしいと思っています。APIキーは、アプリやサービスを使うための合い鍵のようなものです。どのAIツールでも、大切にしたいルールです。\n\n今回のDotsと1Passwordの連携は、ぜひ活用してほしいアップデートです。対応するサイトでログインが必要になったとき、会話欄にパスワードを書かずに、1Passwordに保存したログイン情報を選んで使えます。\n\n今話題のMuseにも「セキュアストア」という、パスワードを守る機能があるので、必ず使ってくださいね。\n\n### 使うときに見るところ\n\n1. 1Passwordを連携したChatGPTの作業スペースで、Dotsに対応サイトでの作業を頼みます。\n2. ログインを求められたら「1Passwordで入力」を選び、使う項目を確認します。\n3. ログインしようとしているサイトと、選んだアカウントが合っていることを確かめて承認します。\n\n1Passwordの対応は、現時点では1Password.comの個人用・家族用アカウントです。チーム用・企業用のアカウントは対象外です。サイトによっては追加の本人確認が必要です。\n\nたとえば、接続エラーの相談なら、APIキーを貼らずに、秘密の文字列を伏せたエラー文を渡せます。チャットに送る情報と、ログイン画面に入れる情報を分けておくことから始めてみてください。",
+    "sources": [
+      {
+        "label": "1Password公式の接続・承認手順",
+        "url": "https://support.1password.com/1password-dots/"
+      },
+      {
+        "label": "OpenAIの12月2日付案内",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+        "label": "Muse公式のセキュリティ案内",
+        "url": "https://muse.ai/security-and-privacy"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-dots-1password-sign-in",
     "date": "2026.12.04",
     "category": "chatgpt",
