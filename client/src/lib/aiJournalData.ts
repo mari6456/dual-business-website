@@ -21,6 +21,25 @@ export const AI_JOURNAL_CATEGORIES: Record<AIJournalCategory, string> = {
 // Generated from checked Obsidian notes. Do not edit article data here.
 export const aiJournalData: AIJournalItem[] = [
   {
+    "id": "2026-12-04-dots-1password-sign-in",
+    "date": "2026.12.04",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "ChatGPTのDots、1Passwordを使ってサイトにログイン",
+    "excerpt": "ChatGPTのDotsでサイトへのログインが必要になったら。1Passwordに保存したログイン情報を選び、自分で承認して使えます。",
+    "content": "ChatGPTのDotsにウェブ上の作業を頼んだら、途中でログインが必要になることがあります。OpenAIは12月2日、対応サイトで個人用の1Passwordに保存したログイン情報を使えるようになったと案内しました。\n\nDotsからログインを求められたら、表示された選択肢から1Passwordを選びます。使うログイン情報を確認し、自分で承認すると、1Passwordがフォームに入力して送信します。OpenAIによると、この手順ではパスワード自体はAIモデルに表示されません。\n\nたとえば、ログインが必要なサイトでの作業を頼んだときに使えます。サイトによっては追加の本人確認が必要です。利用にはDotsが使えることと、1password.comで提供される個人用1Passwordアカウントの接続が必要です。",
+    "sources": [
+      {
+        "label": "OpenAI公式",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+        "label": "1Password公式",
+        "url": "https://support.1password.com/1password-dots/"
+      }
+    ]
+  },
+  {
     "id": "2026-12-02-notebooklm-official-api",
     "date": "2026.12.02",
     "category": "other-ai",
