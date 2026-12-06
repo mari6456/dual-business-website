@@ -63,6 +63,21 @@ export const aiJournalData: AIJournalItem[] = [
     ]
   },
   {
+    "id": "2026-12-04-dots-activity-view",
+    "date": "2026.12.04",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "ChatGPTのDots、裏で進めている作業をActivityで確認",
+    "excerpt": "AIに頼んだ作業がどこまで進んだか。ChatGPTのDotsでは、作業状況を見られるActivityが順次追加されます。",
+    "content": "AIに頼んだ仕事が今どこまで進んだか、あとから見返したいことがありますよね。OpenAIは12月2日、会話の合間にも作業を続けられるChatGPTのアシスタント機能「Dots」に、作業状況を確認するActivity画面を順次追加すると案内しました。\n\nActivityでは、進行中の作業、完了した作業、裏で見守っていることを確認できます。たとえば予定の重複を見ておいてもらった場合、何を確認していたかを振り返る手がかりになります。\n\nDotsは対象地域の18歳以上のPlus利用者と、欧州経済領域・英国・スイスの18歳以上のPro利用者に提供されます。Activityの追加は順次です。自分の画面でDotsとActivityが使えるか確認してください。",
+    "sources": [
+      {
+        "label": "OpenAI公式",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-dots-1password-sign-in",
     "date": "2026.12.04",
     "category": "chatgpt",
