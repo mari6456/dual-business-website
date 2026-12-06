@@ -114,7 +114,7 @@ export const aiJournalData: AIJournalItem[] = [
   {
     "id": "2026-12-02-notebooklm-official-api",
     "date": "2026.12.02",
-    "category": "other-ai",
+    "category": "google",
     "product": "NotebookLM",
     "title": "NotebookLMに公式API。資料を追加する作業をAIと連携",
     "excerpt": "NotebookLMの公式APIとMCPでノート作成・資料追加を連携できます。個人向け公開プレビューの使い方と注意点をまとめました。",
