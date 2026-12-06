@@ -63,6 +63,21 @@ export const aiJournalData: AIJournalItem[] = [
     ]
   },
   {
+    "id": "2026-12-03-mari-check-source-date",
+    "date": "2026.12.03",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "AIで調べた答えを使う前に、出典の日付を見る",
+    "excerpt": "AIで調べた答えを仕事に使う前に、私は出典を開いて日付や年度まで確認しています。",
+    "content": "AIで調べた答えにリンクが付いていても、仕事でそのまま使っていいか迷いますよね。私は出典を必ず開いて、いつの情報かまで確認しています。信頼できるサイトでも、古い年度の情報が混ざっていることがあるからです。\n\nたとえばツールの利用条件を調べるときは、ページの更新日や情報が対象としている時期を見ます。調べ始めるときに「直近1年以内の情報で」と、最初から範囲を指定することもあります。答えを裏づけているか確認しきれない出典は、基本的に引用には使いません。\n\nOpenAIの公式ヘルプも、検索の答えに付いた出典を開き、根拠や更新日を確認するよう案内しています。",
+    "sources": [
+      {
+        "label": "OpenAI公式",
+        "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt"
+      }
+    ]
+  },
+  {
     "id": "2026-12-02-notebooklm-official-api",
     "date": "2026.12.02",
     "category": "other-ai",
