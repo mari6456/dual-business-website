@@ -21,6 +21,25 @@ export const AI_JOURNAL_CATEGORIES: Record<AIJournalCategory, string> = {
 // Generated from checked Obsidian notes. Do not edit article data here.
 export const aiJournalData: AIJournalItem[] = [
   {
+    "id": "2026-12-07-work-composer-suggestions",
+    "date": "2026.12.07",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "ChatGPT Workで次のメッセージ候補が出たら、送る前に読み直す",
+    "excerpt": "ChatGPT Workで、返答のあとに次のメッセージ候補が出ることがあります。候補を読んで、必要に応じて書き換えてから送れます。",
+    "content": "AIに追加で頼みたいことはあるけど、次に何と書けばいいか迷う。そんな場面で、ChatGPT Workでは、返答のあとに会話に合った次のメッセージ候補が出ることがあります。OpenAIは12月4日、次のメッセージを提案する機能がベータ版を終えたと案内しました。\n\n最近はどんなツールでも、サジェスチョンが出ます。ぜひ、便利な機能ですし、自分が思いつかなかった提案もくれる機能なので、活用してみてくださいね。\nあれもこれも聞きたい場合は、ぜひ、分岐を活用しましよう。",
+    "sources": [
+      {
+        "label": "OpenAIの12月4日付案内",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+        "label": "次のメッセージ候補の公式ヘルプ",
+        "url": "https://help.openai.com/en/articles/20001601-composer-predictions"
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-dots-keep-secrets-out-of-chat",
     "date": "2026.12.06",
     "category": "chatgpt",
