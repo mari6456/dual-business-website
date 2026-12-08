@@ -21,6 +21,25 @@ export const AI_JOURNAL_CATEGORIES: Record<AIJournalCategory, string> = {
 // Generated from checked Obsidian notes. Do not edit article data here.
 export const aiJournalData: AIJournalItem[] = [
   {
+    "id": "2026-12-07-voice-conversation-or-dictation",
+    "date": "2026.12.07",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "AIと声で会話するか、話した内容を文字にして送るか",
+    "excerpt": "「あんなことをしたい、こんなこともしたい」と話したいとき、私はChatGPTのLiveを電話みたいな感覚で使っています。声で会話するときと、話したことを文字で確かめてから送るときの使い分けを紹介します。",
+    "content": "AIに仕事のことを話したいけど、マイクと音声会話のどちらを開くか迷うことがありますよね。まず「その場で一緒に考えたいか」「書いた内容を自分で確かめてから送りたいか」を考えると選びやすくなります。\n\n### 話しながら考えを整理したいとき\n\n私は、AIと会話したいときによくLiveを使っています。電話するような感覚で、「あんなことをしたい、こんなこともしたい」と話して、そのまま返事を聞けるのが便利です。一度使い始めたら、手放せないなと思っています。返事がこちらの意図と少しずれることもありますが、思いついたことを話しながらやり取りしたいときにおすすめです。\n\n音声会話なら、AIの返事を聞きながら、気になったことをその場で聞き返せます。たとえば、打ち合わせの練習で「この説明で相手が迷いそうなところを質問して」と頼むと、やり取りを続けながら考えを整理できます。\n\n### 伝える言葉を見直してから送りたいとき\n\n入力欄のマイクを使った音声入力では、話した内容が文字になり、送る前に直せます。たとえば案内メールの下書きを頼むなら、日時や相手にお願いしたいことを口で話し、文字になった段階で数字や言い回しを確かめてから送れます。\n\nまずは、「返事を聞きながら考えるなら音声会話」「送る文を先に確かめるなら音声入力」の目安で試してみてください。仕事の情報を話す前には、使ってよいツールや入力してよい情報について、社内のルールも確認してください。",
+    "sources": [
+      {
+        "label": "ChatGPTの音声会話",
+        "url": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      },
+      {
+        "label": "ChatGPTの音声入力",
+        "url": "https://help.openai.com/en/articles/12168547-voice-dictation-faq"
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-work-composer-suggestions",
     "date": "2026.12.07",
     "category": "chatgpt",
