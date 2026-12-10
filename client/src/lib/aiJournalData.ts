@@ -21,6 +21,25 @@ export const AI_JOURNAL_CATEGORIES: Record<AIJournalCategory, string> = {
 // Generated from checked Obsidian notes. Do not edit article data here.
 export const aiJournalData: AIJournalItem[] = [
   {
+    "id": "2026-12-10-dot-email-forward-recipients",
+    "date": "2026.12.10",
+    "category": "chatgpt",
+    "product": "ChatGPT",
+    "title": "ChatGPTのDotにメールで頼むとき、返信は誰に届く？",
+    "excerpt": "ChatGPTのDotに専用メールアドレスを作れるようになりました。転送だけで頼めることと、宛先・CCで変わる返信先を整理します。",
+    "content": "メールのやり取りが長くなると、次に誰が何をするのかを探すだけで時間がかかりますよね。OpenAIは12月8日、ChatGPTのAIアシスタント「Dot」に専用アドレスを作り、メールを転送して仕事を頼める機能を発表しました。受信箱全体をつなぐ必要はありません。\n\n### 使い方\n\n1. ウェブかデスクトップでDotの名前を開き、「カスタマイズ」の連絡先情報からメールを設定します。チャットでDotに設定を頼む方法もあります。\n![Dotのメールアドレスを設定する画面](/ai-journal/assets/2026-12-10-dot-email-forward-recipients-01.png)\n2. Dotを持つChatGPTアカウントのアドレスから、Dotだけにメールを転送し、転送文の上に頼みたいことを書きます。\n3. 自分に届く返信を確認します。たとえば、「みんなが空いている日を候補にして」や「見積書と請求書で違う明細を表にして」と頼めます。\n\nメールの宛先やCCにほかの人が入っていると、その人にもDotの返信が届く場合があります。自分で文面を見てから相手に送りたいときは、Dotだけを宛先にして「返信の下書きだけ作って」と頼んでください。転送前に、本文と添付を共有してよいかも確認してください。\n\n注意点は、ChatGPTへのサインインに使っているメールアドレスから送ることです。\n仕事やプライベートでメールアドレスを使い分けている方は、注意が必要です。\n![送信元に使うメールアドレスの案内](/ai-journal/assets/2026-12-10-dot-email-forward-recipients-02.png)\n\nOpenAIによると、メール機能はProとBusinessに順次提供され、Plusは今後の予定です。Enterpriseのプレビューでは初期状態でオフで、管理者が有効にできます。\n\n### 関連する公式動画\n\nOpenAIの[Dot入門動画](https://www.youtube.com/watch?v=HyOg_PdrvGg)では、Dotの初期設定や最初の依頼を紹介しています。専用メールの手順は、下の公式ヘルプで確認できます。",
+    "sources": [
+      {
+        "label": "OpenAI公式・アップデート一覧",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+        "label": "OpenAI公式・Dotのメール設定と返信先",
+        "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email"
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-voice-conversation-or-dictation",
     "date": "2026.12.07",
     "category": "chatgpt",
