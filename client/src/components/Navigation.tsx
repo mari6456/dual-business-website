@@ -6,9 +6,8 @@ const navLinks = [
   { href: "/about", label: "UNFRAMEについて" },
   { href: "/cosmetics", label: "美容・化粧品事業" },
   { href: "/ai-training", label: "AI・デジタル事業" },
-  { href: "/works", label: "実績・事例" },
   { href: "/ai-journal", label: "AI Journal" },
-  { href: "/news", label: "お知らせ" },
+  { href: "/news", label: "ニュース" },
   { href: "/contact", label: "お問い合わせ" },
 ];
 

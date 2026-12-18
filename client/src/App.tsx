@@ -19,7 +19,6 @@ import Privacy from "./pages/Privacy";
 import ScrollToTop from "./components/ScrollToTop";
 import CosmeticsLP from "./pages/CosmeticsLP";
 import AITrainingLP from "./pages/AITrainingLP";
-import Works from "./pages/Works";
 import AIJournal from "./pages/AIJournal";
 import AIJournalDetail from "./pages/AIJournalDetail";
 import SEO from "./components/SEO";
@@ -37,7 +36,6 @@ function Router() {
         <Route path={"/ai-training"} component={AITraining} />
         <Route path={"/lp/cosmetics-development"} component={CosmeticsLP} />
         <Route path={"/lp/ai-training"} component={AITrainingLP} />
-        <Route path={"/works"} component={Works} />
         <Route path={"/ai-journal"} component={AIJournal} />
         <Route path={"/ai-journal/:id"}>{(params) => <AIJournalDetail id={params.id} />}</Route>
         <Route path={"/profile"} component={Profile} />

@@ -142,7 +142,6 @@ pageSeo["/lp/ai-training"] = {...pageSeo["/ai-training"], path: "/lp/ai-training
 for (const [path, title, description] of [
   ["/cosmetics", "美容・化粧品事業", "化粧品ブランドの立ち上げから既存ブランドの商品開発まで。ブランド戦略、商品企画、OEM連携、マーケティングの支援内容と体制をご紹介します。"],
   ["/ai-training", "AI・デジタル事業", "法人向けAI研修、経営者向けAI顧問、業務改善・デジタル活用支援。企業の課題に合わせた支援内容と進め方をご紹介します。"],
-  ["/works", "実績・事例", "UNFRAMEの美容・化粧品とAIの実績。コスメ監修、美容福祉とAIの特別授業、講演など、担当した内容をご紹介します。"],
 ]) {
   pageSeo[path] = {title: `${title}｜株式会社UNFRAME`, description, path, fallbackTitle: title, fallbackText: description};
 }

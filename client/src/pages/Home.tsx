@@ -3,15 +3,8 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { PHOTOS, IMAGES } from "@/lib/images";
-import { newsData, NEWS_CATEGORIES } from "@/lib/newsData";
+import { publishedNews, NEWS_CATEGORIES } from "@/lib/newsData";
 
-const PUBLISHED_IDS = [
-  "2026-12-moonshot-ai-program",
-  "2026-12-aismiley-chatgpt-leader",
-  "2026-07-kokuhaku-cosmetics-supervision",
-  "2026-05-yamano-lecture",
-  "2026-04-reborn-beauty-summit",
-];
 
 function CategoryTags({ categories }: { categories: (keyof typeof NEWS_CATEGORIES)[] }) {
   return (
@@ -173,7 +166,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container py-20"><p className="section-label mb-4">Selected Works</p><h2 className="text-3xl mb-10">実績・事例</h2><div className="grid md:grid-cols-2 gap-8"><article className="border-t pt-6"><h3 className="text-xl mb-4">ドラマ作品のコスメ監修</h3><p className="text-sm text-foreground/70 leading-[2]">化粧品開発の知見を活かした専門監修。</p></article><article className="border-t pt-6"><h3 className="text-xl mb-4">美容福祉とAIの特別授業</h3><p className="text-sm text-foreground/70 leading-[2]">山野美容芸術短期大学での講義・AI活用体験。</p></article></div><Link href="/works" className="inline-flex gap-3 mt-8 border-b pb-2">実績・担当内容を見る <ArrowRight size={16}/></Link></section>
       <section className="container py-20"><p className="section-label mb-4">Our Approach</p><h2 className="text-3xl mb-8">構想を整理し、現場で動く形へ。</h2><div className="grid md:grid-cols-3 gap-8">{["想いと課題を言葉にする", "専門性をつないで進める", "現場に合う形を一緒に考える"].map(title=><h3 key={title} className="border-t pt-6 text-lg">{title}</h3>)}</div></section>
       {/* MVV Section */}
       <section className="py-24 lg:py-36">
@@ -250,18 +242,18 @@ export default function Home() {
         <div className="container">
           <div className="flex justify-between items-end mb-16 fade-in-up">
             <div>
-              <p className="section-label mb-4">Latest</p>
-              <h2 className="text-3xl lg:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>お知らせ</h2>
+              <p className="section-label mb-4">News</p>
+              <h2 className="text-3xl lg:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>ニュース</h2>
             </div>
             <Link href="/news">
-              <span className="hidden md:inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/50 hover:text-rose-gold transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
-                お知らせ一覧 <ArrowRight className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/50 hover:text-rose-gold transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
+                ニュース一覧 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
           </div>
 
           {(() => {
-            const published = newsData.filter((item) => PUBLISHED_IDS.includes(item.id)).slice(0, 3);
+            const published = publishedNews.slice(0, 3);
             if (published.length === 0) {
               return (
                 <div className="text-center py-20 fade-in-up">
@@ -277,11 +269,11 @@ export default function Home() {
                       className="fade-in-up group flex flex-col md:flex-row gap-6 py-10 border-b border-[oklch(0.92_0.005_80)] hover:bg-warm-surface/50 transition-colors duration-200 cursor-pointer px-2 -mx-2 rounded-sm"
                       style={{ animationDelay: `${i * 0.05}s` }}
                     >
-                      {item.image && (
+                      {item.thumbnail && (
                         <div className="md:w-48 lg:w-56 flex-shrink-0">
                           <div className="aspect-[4/3] overflow-hidden bg-muted">
                             <img
-                              src={item.image}
+                              src={item.thumbnail}
                               loading="lazy"
                               alt={item.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

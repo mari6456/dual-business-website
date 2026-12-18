@@ -67,7 +67,6 @@ export default function Footer() {
                     会社概要
                   </span>
                 </Link>
-                <Link href="/works"><span className="block text-sm text-white/60 hover:text-rose-gold">実績・事例</span></Link>
                 <Link href="/news">
                   <span className="block text-sm text-white/60 hover:text-rose-gold transition-colors duration-300 cursor-pointer">
                     ニュース

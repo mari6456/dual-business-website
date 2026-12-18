@@ -184,3 +184,19 @@ export const newsData: NewsItem[] = [
       "介護業界（支援事業者）向けに、AI×マーケティング支援サービスを開始しました。業界特有の課題に対して、AIとマーケティングの知見を組み合わせたソリューションを提供します。",
   },
 ];
+
+const PUBLISHED_IDS = [
+  "2026-12-moonshot-ai-program",
+  "2026-12-aismiley-chatgpt-leader",
+  "2026-07-kokuhaku-cosmetics-supervision",
+  "2026-05-yamano-lecture",
+  "2026-04-reborn-beauty-summit",
+];
+
+export const publishedNews = newsData
+  .filter(item => PUBLISHED_IDS.includes(item.id))
+  .map(item => ({
+    ...item,
+    thumbnail: item.image ?? item.release?.blocks.find(block => block.type === "figure")?.src
+      ?? item.inlineFigures?.[0]?.src ?? item.images?.[0],
+  }));

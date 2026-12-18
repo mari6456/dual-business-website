@@ -1,17 +1,9 @@
 // Design: Minimal editorial — off-white background, sparse layout, strong typographic hierarchy
 import { Link } from "wouter";
-import { newsData, NEWS_CATEGORIES } from "@/lib/newsData";
+import { publishedNews, NEWS_CATEGORIES } from "@/lib/newsData";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 // ニュースを公開するには newsData.ts に記事を追加してください
-// 現在公開中の記事: yamano-lecture など
-const PUBLISHED_IDS = [
-  "2026-12-moonshot-ai-program",
-  "2026-12-aismiley-chatgpt-leader",
-  "2026-07-kokuhaku-cosmetics-supervision",
-  "2026-05-yamano-lecture",
-  "2026-04-reborn-beauty-summit",
-];
 
 function CategoryTags({ categories }: { categories: (keyof typeof NEWS_CATEGORIES)[] }) {
   return (
@@ -28,7 +20,6 @@ function CategoryTags({ categories }: { categories: (keyof typeof NEWS_CATEGORIE
 export default function News() {
   useScrollReveal();
 
-  const publishedNews = newsData.filter((item) => PUBLISHED_IDS.includes(item.id));
 
   return (
     <div className="min-h-screen">
@@ -38,7 +29,7 @@ export default function News() {
           <div className="fade-in-up">
             <p className="section-label mb-4">News</p>
             <h1 className="text-4xl lg:text-6xl" style={{ fontFamily: "var(--font-heading)" }}>
-              最新情報
+              ニュース
             </h1>
           </div>
         </div>
@@ -56,7 +47,7 @@ export default function News() {
                 COMING SOON
               </h2>
               <p className="text-base text-foreground/50 max-w-xl mx-auto leading-relaxed">
-                最新のお知らせ、活動報告、メディア掲載情報を準備中です。
+                最新のニュース、活動報告、メディア掲載情報を準備中です。
               </p>
             </div>
           </div>
@@ -72,11 +63,11 @@ export default function News() {
                     className="fade-in-up group flex flex-col md:flex-row gap-6 py-10 border-b border-border/30 hover:bg-warm-surface/50 transition-colors duration-200 cursor-pointer px-2 -mx-2 rounded-sm"
                     style={{ animationDelay: `${i * 0.05}s` }}
                   >
-                    {item.image && (
+                    {item.thumbnail && (
                       <div className="md:w-48 lg:w-56 flex-shrink-0">
                         <div className="aspect-[4/3] overflow-hidden rounded-sm bg-muted">
                           <img
-                            src={item.image}
+                            src={item.thumbnail}
                             loading="lazy"
                             alt={item.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -57,7 +57,7 @@ export default function BusinessPage({ kind }: { kind: keyof typeof businesses }
     </div></section>
     {kind === "cosmetics" && <section className="container pt-20"><p className="section-label mb-4">Experience</p><h2 className="text-3xl mb-6">企画・開発の経験分野</h2><p className="text-foreground/70 leading-[2] mb-8">代表・河原田茉莉は、化粧品開発13年以上・200商品超の設計に従事。企画・開発に携わってきたカテゴリー・分野をご紹介します。</p><ul className="flex flex-wrap gap-3">{BEAUTY_CATEGORIES.map(category => <li key={category} className="border border-foreground/20 px-4 py-3 text-sm">{category}</li>)}</ul></section>}
     <section className="container py-20"><div className="grid md:grid-cols-2 gap-12">
-      <div><p className="section-label mb-4">Works</p><h2 className="text-3xl mb-5">支援・活動の実績</h2><p className="text-sm leading-[2] text-foreground/70 mb-6">監修や講義など、担当した内容をご紹介します。</p><Link href={`/works?category=${kind === "ai" ? "ai" : "beauty"}`} className="inline-flex items-center gap-3 border-b pb-2">実績・事例を見る <ArrowRight size={16}/></Link></div>
+      <div><p className="section-label mb-4">News</p><h2 className="text-3xl mb-5">ニュース</h2><p className="text-sm leading-[2] text-foreground/70 mb-6">監修や講義など、担当した内容をご紹介します。</p><Link href="/news" className="inline-flex items-center gap-3 border-b pb-2">ニュース一覧を見る <ArrowRight size={16}/></Link></div>
       <div className="border border-foreground/15 p-8"><p className="section-label mb-4">Service Guide</p><h2 className="text-xl mb-5">{b.lpLabel}</h2><p className="text-sm leading-[2] text-foreground/70 mb-6">{b.detail}</p><Link href={b.lp} className="inline-flex items-center gap-3 text-rose-gold">詳しく見る <ArrowRight size={16}/></Link></div>
     </div></section>
     {kind === "cosmetics" && <NoteColumns />}
