@@ -75,7 +75,7 @@ export default function NewsDetail({ id }: { id?: string }) {
         )}
 
         {/* Body */}
-        {item.release ? <ReleaseBody release={item.release} /> : <div className="prose prose-neutral max-w-none space-y-5">
+        {item.release ? <ReleaseBody release={item.release} source={item.source} /> : <div className="prose prose-neutral max-w-none space-y-5">
           {paragraphs.map((para, i) => {
             if (item.inlineFigures && /^@figure:\d+(?:\n@figure:\d+)*$/.test(para)) {
               const figures = para.split("\n").flatMap((line) => {
@@ -137,7 +137,7 @@ export default function NewsDetail({ id }: { id?: string }) {
           })}
         </div>}
 
-        {item.source && (
+        {!item.release && item.source && (
           <div className="mt-10 pt-8 border-t border-border/30">
             <p className="text-xs text-foreground/40 mb-3 uppercase tracking-widest">Related Link</p>
             <a
