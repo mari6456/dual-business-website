@@ -1,3 +1,4 @@
+import ReleaseBody from "@/components/ReleaseBody";
 // Design: Minimal editorial — clean article layout with image gallery support
 import { useEffect } from "react";
 import { useLocation, Link } from "wouter";
@@ -74,7 +75,7 @@ export default function NewsDetail({ id }: { id?: string }) {
         )}
 
         {/* Body */}
-        <div className="prose prose-neutral max-w-none space-y-5">
+        {item.release ? <ReleaseBody release={item.release} /> : <div className="prose prose-neutral max-w-none space-y-5">
           {paragraphs.map((para, i) => {
             if (item.inlineFigures && /^@figure:\d+(?:\n@figure:\d+)*$/.test(para)) {
               const figures = para.split("\n").flatMap((line) => {
@@ -134,7 +135,7 @@ export default function NewsDetail({ id }: { id?: string }) {
               </p>
             );
           })}
-        </div>
+        </div>}
 
         {item.source && (
           <div className="mt-10 pt-8 border-t border-border/30">
