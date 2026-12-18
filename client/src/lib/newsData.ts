@@ -22,6 +22,20 @@ export const NEWS_CATEGORIES: Record<NewsCategory, string> = {
 
 export const newsData: NewsItem[] = [
   {
+    "id": "2026-12-moonshot-ai-program",
+    "date": "2026.12.18",
+    "categories": [
+      "ai"
+    ],
+    "title": "MOONSHOT WORKSと経営者向け実践AIプログラムを共同開発",
+    "excerpt": "自社の知識や判断基準をもとに、経営を支える「AI Brain」を育てる実践プログラムを、12月21日から提供します。",
+    "content": "株式会社UNFRAMEは、MOONSHOT WORKS株式会社と「経営者のための実践AIプログラム」を共同開発しました。2026年12月21日から提供を開始します。\n\nこのプログラムでは、経営者が自社の知識や経験、判断基準を言葉にし、経営を支える「AI Brain」を育てます。実際の経営課題を題材に、AIが示した選択肢や根拠を確かめながら、何をAIに任せ、何を自分で決めるのかを考えます。\n\nUNFRAMEは、商品企画・開発と法人向けAI研修で培った知見を生かし、AIを日々の仕事に取り入れる実践を支援します。プログラムの詳細は、下記の共同リリースをご覧ください。\n\n共同リリース発表：2026年12月18日 11:00（日本時間）",
+    "source": {
+      "label": "共同プレスリリースを読む（PR TIMES）",
+      "url": "https://prtimes.com/main/html/rd/p/000000021.000148380.html"
+    }
+  },
+  {
     id: "2026-12-aismiley-chatgpt-leader",
     date: "2026.12.03",
     categories: ["ai"],
