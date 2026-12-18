@@ -4,7 +4,7 @@ export default function ReleaseBody({ release }: { release: PressRelease }) {
   const { blocks, logos } = release;
   return (
     <div className="text-[15px] sm:text-base leading-[1.95] text-foreground/85 [overflow-wrap:anywhere]">
-      <p className="mb-8 text-balance text-foreground/75">{release.subtitle}</p>
+      <p className="mb-8 w-full text-wrap text-foreground/75">{release.subtitle}</p>
       <div className="flex items-center justify-center gap-[4%] py-6 border-y border-border bg-white mb-7">
         {logos.map(({ name, src }) => (
           <img key={src} alt={name} src={src} className="h-[min(5vw,28px)] w-auto object-contain" />
