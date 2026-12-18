@@ -76,6 +76,28 @@ export default function NewsDetail({ id }: { id?: string }) {
         {/* Body */}
         <div className="prose prose-neutral max-w-none space-y-5">
           {paragraphs.map((para, i) => {
+            if (item.inlineFigures && /^@figure:\d+(?:\n@figure:\d+)*$/.test(para)) {
+              const figures = para.split("\n").flatMap((line) => {
+                const figure = item.inlineFigures?.[Number(line.slice(8))];
+                return figure ? [figure] : [];
+              });
+              return (
+                <div key={i} className={figures.length > 1 ? "grid grid-cols-1 gap-4 sm:grid-cols-3" : ""}>
+                  {figures.map((figure) => (
+                    <figure key={figure.src} className="m-0">
+                      <img src={figure.src} alt={figure.alt} loading="lazy" className="block w-full h-auto rounded-sm" />
+                      {figure.caption && <figcaption className="mt-2 text-center text-xs text-foreground/60">{figure.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              );
+            }
+            if (para.startsWith("■■ ")) {
+              return <h3 key={i} className="mt-6 text-base font-semibold">{para.slice(3)}</h3>;
+            }
+            if (para.startsWith("■ ")) {
+              return <h2 key={i} className="mt-10 border-t border-border/30 pt-8 text-lg font-semibold">{para.slice(2)}</h2>;
+            }
             if (para.startsWith("■")) {
               // セクションヘッダー
               const lines = para.split("\n");
