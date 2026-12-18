@@ -15,6 +15,8 @@ export interface PressRelease {
 }
 
 export interface NewsItem {
+  seoTitle?: string;
+  seoDescription?: string;
   release?: PressRelease;
   id: string;
   date: string;
@@ -46,6 +48,8 @@ export const newsData: NewsItem[] = [
       "ai"
     ],
     title: moonshotRelease.title,
+    seoTitle: "UNFRAMEとMOONSHOT WORKS、経営者向け実践AIプログラムを共同開発",
+    seoDescription: "株式会社UNFRAMEとMOONSHOT WORKS株式会社は、自社の知識や判断基準をもとに「AI Brain」を育てる経営者向け実践AIプログラムを2026年12月21日から提供します。",
     excerpt: moonshotRelease.subtitle,
     release: moonshotRelease,
     content: moonshotRelease.blocks
@@ -58,6 +62,8 @@ export const newsData: NewsItem[] = [
   },
   {
     id: "2026-12-aismiley-chatgpt-leader",
+    seoTitle: "河原田茉莉がAIsmiley CommunityのChatGPTリーダーに就任",
+    seoDescription: "株式会社UNFRAMEの河原田茉莉が、生成AIの実践コミュニティ「AIsmiley Community」のChatGPTリーダーに就任。基本操作や仕事での活用方法を毎月の記事で紹介し、2027年からは毎月登壇する予定です。",
     date: "2026.12.03",
     categories: ["ai"],
     title: "河原田茉莉、AIsmiley CommunityのChatGPTリーダーに就任",
@@ -72,6 +78,8 @@ export const newsData: NewsItem[] = [
   },
   {
     id: "2026-07-kokuhaku-cosmetics-supervision",
+    seoTitle: "河原田茉莉が日本テレビ系ドラマ『告白－25年目の秘密－』のコスメ監修を担当",
+    seoDescription: "2026年7月11日放送開始の日本テレビ系ドラマ『告白－25年目の秘密－』で、株式会社UNFRAME代表の河原田茉莉がコスメ監修を担当しました。",
     date: "2026.07.11",
     categories: ["beauty"],
     title: "日本テレビ系ドラマ『告白－25年目の秘密－』のコスメ監修を担当しました",
@@ -87,6 +95,8 @@ export const newsData: NewsItem[] = [
   },
   {
     id: "2026-05-yamano-lecture",
+    seoTitle: "山野美容芸術短期大学で「美容福祉×AI」の特別授業",
+    seoDescription: "UNFRAMEの河原田茉莉が山野美容芸術短期大学で、美容福祉とAIをテーマに90分の特別授業を行いました。授業内容と学生アンケートの結果を紹介します。",
     date: "2026.05.21",
     categories: ["beauty", "ai"],
     title: "山野美容芸術短期大学にて「美容福祉×AI」をテーマに特別授業を実施",
@@ -104,6 +114,8 @@ export const newsData: NewsItem[] = [
   },
   {
     id: "2026-04-reborn-beauty-summit",
+    seoTitle: "化粧品選びとAI活用を解説｜Beauty & Mind Synergy Summit 2026",
+    seoDescription: "UNFRAMEの河原田茉莉がBeauty & Mind Synergy Summit 2026に登壇。化粧品開発の経験をもとに、自分に合う化粧品の選び方と「美の設計図AI」を紹介しました。",
     date: "2026.04.14",
     categories: ["beauty", "ai"],
     title: "「Beauty & Mind Synergy Summit 2026」に登壇",

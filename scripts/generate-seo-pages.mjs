@@ -14,9 +14,9 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/unframe-og.jpg`;
 // Load the same metadata and news as the rendered site, avoiding stale duplicate copy.
 const { build } = await import("esbuild");
 const result = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/seo.ts")], bundle: true, write: false, platform: "node", format: "esm"});
-const { pageSeo, getJsonLdForPath } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
+const { getSeoForPath, pageSeo, getJsonLdForPath } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
 const newsResult = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/newsData.ts")], bundle: true, write: false, platform: "node", format: "esm"});
-const { newsData } = await import(`data:text/javascript;base64,${Buffer.from(newsResult.outputFiles[0].text).toString("base64")}`);
+const { newsData, publishedNews } = await import(`data:text/javascript;base64,${Buffer.from(newsResult.outputFiles[0].text).toString("base64")}`);
 const journalResult = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/aiJournalData.ts")], bundle: true, write: false, platform: "node", format: "esm"});
 const { aiJournalData } = await import(`data:text/javascript;base64,${Buffer.from(journalResult.outputFiles[0].text).toString("base64")}`);
 const pages = Object.values(pageSeo).map(page => ({...page, h1: page.fallbackTitle ?? page.title, body: page.fallbackText ?? page.description}));
@@ -28,10 +28,9 @@ const allPages = [
   ...pages.map((page) => ({ ...page, type: "website", image: DEFAULT_OG_IMAGE })),
   ...newsItems.map((item) => ({
     path: `/news/${item.id}`,
-    title: `${item.title}｜${SITE_NAME}`,
-    description: item.description,
+    ...getSeoForPath(`/news/${item.id}`),
     h1: item.title,
-    body: item.description,
+    body: item.body.replace(/@figure:\d+/g, ""),
     type: "article",
     date: item.date,
     image: item.image ?? DEFAULT_OG_IMAGE,
@@ -139,16 +138,13 @@ ${scripts}`;
 function sectionsMarkup(page) {
   let sections = page.sections ?? [];
 
-  // News index: render the article list so crawlers see every headline.
-  if (page.path === "/news") {
-    sections = [
-      ...sections,
-      {
-        h2: "最新ニュース",
-        items: newsItems.map((item) => `${item.date}：${item.title}`),
-      },
-    ];
-  }
+  const related = page.path === "/" ? publishedNews.slice(0, 3)
+    : page.path === "/news" ? publishedNews
+    : [];
+  const links = related.length
+    ? `<h2>ニュース</h2><ul>${related.map(item =>
+        `<li><a href="/news/${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></li>`).join("")}</ul>`
+    : "";
 
   if (page.path === "/ai-journal") {
     sections = [
@@ -160,7 +156,7 @@ function sectionsMarkup(page) {
     ];
   }
 
-  return sections
+  return links + sections
     .map((section) => {
       const heading = `<h2 style="font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 500; margin-top: 2.5em;">${escapeHtml(section.h2)}</h2>`;
       const text = section.text ? `<p>${escapeHtml(section.text)}</p>` : "";

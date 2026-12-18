@@ -173,8 +173,8 @@ export function getSeoForPath(path: string): SeoConfig {
     const item = newsData.find((news) => news.id === newsMatch[1]);
     if (item) {
       return {
-        title: `${item.title}｜${SITE_NAME}`,
-        description: item.excerpt,
+        title: `${item.seoTitle ?? item.title}｜${SITE_NAME}`,
+        description: item.seoDescription ?? item.excerpt,
         path: normalizedPath,
         type: "article",
         image: item.image ? absoluteUrl(item.image) : DEFAULT_OG_IMAGE,
@@ -319,7 +319,7 @@ export function getJsonLdForPath(path: string) {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
         headline: item.title,
-        description: item.excerpt,
+        description: item.seoDescription ?? item.excerpt,
         image: item.image ? absoluteUrl(item.image) : DEFAULT_OG_IMAGE,
         datePublished: item.date.replace(/\./g, "-"),
         dateModified: item.date.replace(/\./g, "-"),

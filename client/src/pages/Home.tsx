@@ -120,6 +120,74 @@ export default function Home() {
         </div>
       </section>
 
+      {/* News */}
+      <section className="pt-16 lg:pt-20 border-t border-[oklch(0.92_0.005_80)]">
+        <div className="container">
+          <div className="flex justify-between items-end mb-16 fade-in-up">
+            <div>
+              <p className="section-label mb-4">News</p>
+              <h2 className="text-3xl lg:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>ニュース</h2>
+            </div>
+            <Link href="/news">
+              <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/50 hover:text-rose-gold transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
+                ニュース一覧 <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          </div>
+
+          {(() => {
+            const published = publishedNews.slice(0, 3);
+            if (published.length === 0) {
+              return (
+                <div className="text-center py-20 fade-in-up">
+                  <p className="text-6xl lg:text-7xl tracking-[0.2em] uppercase" style={{ fontFamily: "var(--font-display)", fontWeight: 300, color: "oklch(0.85 0.01 80)" }}>COMING SOON</p>
+                </div>
+              );
+            }
+            return (
+              <div className="space-y-0">
+                {published.map((item, i) => (
+                  <Link key={item.id} href={`/news/${item.id}`}>
+                    <article
+                      className="fade-in-up group flex flex-col md:flex-row gap-6 py-10 border-b border-[oklch(0.92_0.005_80)] hover:bg-warm-surface/50 transition-colors duration-200 cursor-pointer px-2 -mx-2 rounded-sm"
+                      style={{ animationDelay: `${i * 0.05}s` }}
+                    >
+                      {item.thumbnail && (
+                        <div className="md:w-48 lg:w-56 flex-shrink-0">
+                          <div className="aspect-[4/3] overflow-hidden bg-muted">
+                            <img
+                              src={item.thumbnail}
+                              loading="lazy"
+                              alt={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-3 mb-3">
+                          <time className="text-xs text-foreground/40 font-mono">{item.date}</time>
+                          <CategoryTags categories={item.categories} />
+                        </div>
+                        <h3
+                          className="text-lg lg:text-xl font-medium mb-2 group-hover:text-rose-gold transition-colors leading-snug"
+                          style={{ fontFamily: "var(--font-heading)" }}
+                        >
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-foreground/60 leading-relaxed line-clamp-2">
+                          {item.excerpt}
+                        </p>
+                      </div>
+                    </article>
+                  </Link>
+                ))}
+              </div>
+            );
+          })()}
+        </div>
+      </section>
+
       {/* Two Business Sections */}
       <section className="dark-section py-24 lg:py-36">
         <div className="container">
@@ -234,74 +302,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* News */}
-      <section className="py-24 lg:py-32 border-t border-[oklch(0.92_0.005_80)]">
-        <div className="container">
-          <div className="flex justify-between items-end mb-16 fade-in-up">
-            <div>
-              <p className="section-label mb-4">News</p>
-              <h2 className="text-3xl lg:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>ニュース</h2>
-            </div>
-            <Link href="/news">
-              <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/50 hover:text-rose-gold transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
-                ニュース一覧 <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </div>
-
-          {(() => {
-            const published = publishedNews.slice(0, 3);
-            if (published.length === 0) {
-              return (
-                <div className="text-center py-20 fade-in-up">
-                  <p className="text-6xl lg:text-7xl tracking-[0.2em] uppercase" style={{ fontFamily: "var(--font-display)", fontWeight: 300, color: "oklch(0.85 0.01 80)" }}>COMING SOON</p>
-                </div>
-              );
-            }
-            return (
-              <div className="space-y-0">
-                {published.map((item, i) => (
-                  <Link key={item.id} href={`/news/${item.id}`}>
-                    <article
-                      className="fade-in-up group flex flex-col md:flex-row gap-6 py-10 border-b border-[oklch(0.92_0.005_80)] hover:bg-warm-surface/50 transition-colors duration-200 cursor-pointer px-2 -mx-2 rounded-sm"
-                      style={{ animationDelay: `${i * 0.05}s` }}
-                    >
-                      {item.thumbnail && (
-                        <div className="md:w-48 lg:w-56 flex-shrink-0">
-                          <div className="aspect-[4/3] overflow-hidden bg-muted">
-                            <img
-                              src={item.thumbnail}
-                              loading="lazy"
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                          </div>
-                        </div>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-3 mb-3">
-                          <time className="text-xs text-foreground/40 font-mono">{item.date}</time>
-                          <CategoryTags categories={item.categories} />
-                        </div>
-                        <h3
-                          className="text-lg lg:text-xl font-medium mb-2 group-hover:text-rose-gold transition-colors leading-snug"
-                          style={{ fontFamily: "var(--font-heading)" }}
-                        >
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-foreground/60 leading-relaxed line-clamp-2">
-                          {item.excerpt}
-                        </p>
-                      </div>
-                    </article>
-                  </Link>
-                ))}
-              </div>
-            );
-          })()}
         </div>
       </section>
 

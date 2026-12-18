@@ -39,7 +39,7 @@ export default function NewsDetail({ id }: { id?: string }) {
   return (
     <div className="min-h-screen">
       {/* Back */}
-      <div className="container pt-8 pb-0">
+      <div className="container pt-28 lg:pt-32">
         <Link href="/news">
           <span className="inline-flex items-center gap-2 text-sm text-foreground/50 hover:text-foreground transition-colors cursor-pointer">
             <ArrowLeft className="w-4 h-4" />

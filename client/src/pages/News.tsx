@@ -24,7 +24,7 @@ export default function News() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="py-24 border-b border-border/30">
+      <section className="pt-32 lg:pt-40 pb-16 border-b border-border/30">
         <div className="container">
           <div className="fade-in-up">
             <p className="section-label mb-4">News</p>
