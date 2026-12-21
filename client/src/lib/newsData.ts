@@ -42,6 +42,22 @@ export const NEWS_CATEGORIES: Record<NewsCategory, string> = {
 
 export const newsData: NewsItem[] = [
   {
+    "id": "2026-12-digi-mado",
+    "date": "2026.12.21",
+    "categories": [
+      "ai"
+    ],
+    "title": "「デジタル化の窓口」で経営者向け実践AIプログラムをご紹介いただきました",
+    "excerpt": "MOONSHOT WORKS株式会社と株式会社UNFRAMEが共同開発したプログラムの内容が掲載されました。",
+    "content": "2026年12月21日、Webメディア「デジタル化の窓口」で、MOONSHOT WORKS株式会社と株式会社UNFRAMEが共同開発した経営者向け実践AIプログラムをご紹介いただきました。\n\n記事では、経営者の考え方や判断基準を反映した「AI秘書」と、自社の知識を蓄積する「AI Brain」を構築し、実際の経営課題の検討に活用する取り組みが紹介されています。",
+    "source": {
+      "label": "「デジタル化の窓口」で記事を読む",
+      "url": "https://digi-mado.jp/articles/59fa08e9-ca2d-49a1-9c77-f03c1a73560a/"
+    },
+    "seoTitle": "「デジタル化の窓口」にUNFRAMEとMOONSHOT WORKSの経営者向け実践AIプログラムが掲載",
+    "seoDescription": "2026年12月21日、Webメディア「デジタル化の窓口」で、MOONSHOT WORKS株式会社と株式会社UNFRAMEが共同開発した経営者向け実践AIプログラムをご紹介いただきました。"
+  },
+  {
     "id": "2026-12-moonshot-ai-program",
     "date": "2026.12.18",
     "categories": [
@@ -198,6 +214,7 @@ export const newsData: NewsItem[] = [
 ];
 
 const PUBLISHED_IDS = [
+  "2026-12-digi-mado",
   "2026-12-moonshot-ai-program",
   "2026-12-aismiley-chatgpt-leader",
   "2026-07-kokuhaku-cosmetics-supervision",
