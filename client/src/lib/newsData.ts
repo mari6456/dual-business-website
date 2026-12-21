@@ -227,5 +227,5 @@ export const publishedNews = newsData
   .map(item => ({
     ...item,
     thumbnail: item.image ?? item.release?.blocks.find(block => block.type === "figure")?.src
-      ?? item.inlineFigures?.[0]?.src ?? item.images?.[0],
+      ?? item.inlineFigures?.[0]?.src ?? item.images?.[0] ?? "/images/brand/unframe-news-white-gradient.svg",
   }));
