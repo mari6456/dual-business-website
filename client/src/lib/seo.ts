@@ -7,6 +7,7 @@ export const SITE_NAME = "株式会社UNFRAME";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/unframe-og.jpg`;
 
 const cosmeticsDevelopmentFaqs = [
+  { question: "初回相談の料金と時間、相談できる内容を教えてください。", answer: "初回相談は無料で、時間は60分です。作りたい化粧品のお話を伺いながら、商品企画、製造先の選定、試作、製造、発売までの流れをご説明します。何から始めればよいかもご相談いただけます。" },
   {
     question: "商品アイデアがまだ曖昧でも相談できますか？",
     answer:
@@ -64,11 +65,11 @@ export const pageSeo: Record<string, SeoConfig> = {
       "UNFRAMEは、美容とAIを軸に、ブランド・事業・人の可能性を広げる伴走型の会社です。",
   },
   "/cosmetics": {
-    title: "化粧品開発相談受付・OEM/ブランド開発支援｜株式会社UNFRAME",
+    title: "化粧品開発の相談（初回60分無料）｜商品企画からOEM選定・商品化まで｜株式会社UNFRAME",
     description:
-      "化粧品開発の初回相談を受付中。商品アイデアの整理、ブランド設計、OEM選定、開発要件・容器・製造進行まで、アイデア段階から商品化まで伴走します。",
+      "化粧品開発の初回相談は60分無料です。商品アイデアの整理、ブランド設計、OEM選定、開発要件・容器・製造進行まで、アイデア段階から商品化まで伴走します。",
     path: "/cosmetics",
-    fallbackTitle: "化粧品開発相談受付・OEM/ブランド開発支援",
+    fallbackTitle: "化粧品開発の相談（初回60分無料）｜商品企画からOEM選定・商品化まで",
     fallbackText:
       "商品アイデアの整理からOEM選定、開発要件・容器・製造進行まで、化粧品・美容ブランドの商品化を支援します。",
   },
@@ -275,7 +276,7 @@ export function getJsonLdForPath(path: string) {
     jsonLd.push({
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "化粧品開発相談受付・OEM/ブランド開発支援",
+      name: "化粧品開発の相談（初回60分無料）｜商品企画からOEM選定・商品化まで",
       serviceType: "化粧品開発支援",
       url: `${SITE_URL}/lp/cosmetics-development`,
       provider: {
@@ -288,12 +289,12 @@ export function getJsonLdForPath(path: string) {
         name: "Japan",
       },
       description:
-        "化粧品開発の初回相談受付。商品アイデアの整理、ブランド設計、OEM選定、開発要件・容器・製造進行まで、アイデア段階から商品化まで伴走します。",
+        "化粧品開発の初回相談は60分無料です。商品アイデアの整理、ブランド設計、OEM選定、開発要件・容器・製造進行まで、アイデア段階から商品化まで伴走します。",
       offers: {
         "@type": "Offer",
         url: `${SITE_URL}/contact?inquiryType=cosmetics-brand`,
         priceCurrency: "JPY",
-        description: "相談内容・支援範囲に応じて個別見積り。初回相談から受付。",
+        description: "相談内容・支援範囲に応じて個別見積り。初回相談は60分無料。",
       },
     } as any);
 

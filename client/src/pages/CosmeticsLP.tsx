@@ -63,6 +63,7 @@ const process = [
 ];
 
 const faqs = [
+  { q: "初回相談の料金と時間、相談できる内容を教えてください。", a: "初回相談は無料で、時間は60分です。作りたい化粧品のお話を伺いながら、商品企画、製造先の選定、試作、製造、発売までの流れをご説明します。何から始めればよいかもご相談いただけます。" },
   {
     q: "商品アイデアがまだ曖昧でも相談できますか？",
     a: "はい。商品名・成分・OEM先が決まっていない段階からご相談いただけます。まず、誰にどんな価値を届けたいかを一緒に整理します。",
@@ -137,12 +138,13 @@ export default function Cosmetics() {
               <span className="block">UNFRAMEが最初の相談窓口となり、商品化まで伴走します。</span>
             </p>
             <p className="text-sm text-foreground/80 mb-8 border-l-2 border-charcoal pl-4">
-              商品名・成分・OEM先が決まっていなくてもご相談いただけます。
+              <strong>初回相談は無料です（60分）。</strong><br />
+              商品企画から試作、製造、発売まで、化粧品づくりの流れをご相談いただけます。
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link href="/contact?inquiryType=cosmetics-brand">
                 <span className="inline-flex justify-center items-center gap-3 px-8 py-4 bg-charcoal text-white text-sm tracking-[0.1em] hover:bg-charcoal/90 transition-colors cursor-pointer">
-                  開発相談を申し込む
+                  初回無料相談を申し込む
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
@@ -426,7 +428,7 @@ export default function Cosmetics() {
             作りたい商品、届けたい相手、現在決まっていることをお聞かせください。決まっていない項目があっても問題ありません。
           </p>
           <Link href="/contact?inquiryType=cosmetics-brand">
-            <span className="inline-flex justify-center px-10 py-4 bg-charcoal text-white text-sm tracking-[0.12em] hover:bg-charcoal/90 transition-colors cursor-pointer">化粧品づくりについて相談する</span>
+            <span className="inline-flex justify-center px-10 py-4 bg-charcoal text-white text-sm tracking-[0.12em] hover:bg-charcoal/90 transition-colors cursor-pointer">初回無料相談を申し込む（60分）</span>
           </Link>
         </div>
       </section>
