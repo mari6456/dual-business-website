@@ -121,7 +121,7 @@ export default function AITraining() {
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               {[
                 "ハウスメーカー様で半年継続研修導入",
-                "文科省認可スクール AI未来学院での講師実績",
+                "AI未来学院で初級編の講師を担当",
                 "累計セミナー参加者 500名超",
               ].map((badge) => (
                 <span
@@ -596,7 +596,7 @@ export default function AITraining() {
                 講師｜まり
               </h2>
               <p className="text-xs text-white/40 tracking-wider mb-8" style={{ fontFamily: "var(--font-sub)" }}>
-                株式会社UNFRAME 代表 / AI未来学院での講師実績
+                株式会社UNFRAME 代表 / AI未来学院で初級編の講師を担当
               </p>
               <p className="text-sm text-white/80 leading-[2] mb-6 italic" style={{ fontFamily: "var(--font-body)" }}>
                 「ツールを教える人」ではなく、「現場で成果を出している人」が、その使い方を教えます。
