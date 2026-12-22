@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@media (scripting: none) {
+#root[data-home] .fade-in-up:not(.visible), #root[data-home] .image-reveal:not(.visible) {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
 
+}
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

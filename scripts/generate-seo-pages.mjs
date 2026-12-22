@@ -170,7 +170,29 @@ function sectionsMarkup(page) {
     .join("");
 }
 
+// Render the same home tree at build time so the first screen needs no client bundle.
+async function renderHome() {
+  const {pathToFileURL} = await import("node:url");
+  const {unlinkSync} = await import("node:fs");
+  const outfile = path.join(__dirname, `.home-${process.pid}.cjs`);
+  await build({
+    stdin: {contents: `
+      import {renderToString} from "react-dom/server";
+      import {Router} from "wouter";
+      import App from "./App";
+      module.exports = renderToString(<Router ssrPath="/"><App /></Router>);
+    `, resolveDir: path.resolve(__dirname,"../client/src"), loader:"tsx"},
+    bundle:true, platform:"node", format:"cjs", outfile, jsx:"automatic",
+    define:{"process.env.NODE_ENV":'"production"'},
+    alias:{"@":path.resolve(__dirname,"../client/src")},
+    external:["react", "react-dom", "react-dom/server", "streamdown"],
+  });
+  try { return (await import(pathToFileURL(outfile).href)).default; }
+  finally { unlinkSync(outfile); }
+}
+const homeHtml = await renderHome();
 function fallbackMarkup(page) {
+  if (page.path === "/") return `<div id="root" data-home>${homeHtml}</div>`;
   return `<div id="root"><main class="seo-fallback" style="max-width: 880px; margin: 0 auto; padding: 96px 24px; font-family: 'Noto Sans JP', sans-serif; line-height: 1.9; color: #1f1f1f;"><p style="letter-spacing: .18em; color: #b06f6f; font-size: 12px;">UNFRAME</p><h1 style="font-family: 'Shippori Mincho', serif; font-size: clamp(32px, 6vw, 56px); font-weight: 500; line-height: 1.35;">${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.body)}</p>${sectionsMarkup(page)}<nav aria-label="ページ一覧">${pages.map(item => `<p><a href="${item.path}">${escapeHtml(item.h1)}</a></p>`).join("")}</nav></main></div>`;
 }
 
@@ -183,7 +205,7 @@ function renderPage(template, page) {
   const withoutSeo = removeExistingSeoTags(template);
   return withoutSeo
     .replace(/\s*<\/head>/i, `\n${headTags(page)}\n  </head>`)
-    .replace(/<div id="root"><\/div>/, fallbackMarkup(page));
+    .replace(/<div id="root"><\/div>/, () => fallbackMarkup(page));
 }
 
 function writePage(template, page) {

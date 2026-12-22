@@ -353,7 +353,8 @@ export function getJsonLdForPath(path: string) {
         description: item.excerpt,
         image: DEFAULT_OG_IMAGE,
         datePublished: item.date.replace(/\./g, "-"),
-        dateModified: item.date.replace(/\./g, "-"),
+        dateModified: ["2026-09-23-chatgpt検索の出典確認","2026-10-15-chatgpt-security-history","aismiley-2026-11-25-dictation-criteria"].includes(item.id)
+          ? "2026-12-23" : item.date.replace(/\./g, "-"),
         inLanguage: "ja",
         mainEntityOfPage: absoluteUrl(seo.path),
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },

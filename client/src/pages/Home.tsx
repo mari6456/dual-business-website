@@ -81,12 +81,12 @@ export default function Home() {
               <br />
               事業の力に。
             </h1>
-            <p className="text-balance text-lg md:text-xl text-charcoal/90 leading-relaxed max-w-xl mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              美容とAIで、<wbr />ブランド・事業・人の<wbr />可能性をひらく。
+            <p className="text-[clamp(14px,4.05vw,18px)] md:text-xl text-charcoal/90 leading-relaxed max-w-xl mb-4" style={{ fontFamily: "var(--font-heading)" }}>
+              美容とAIで、<br className="sm:hidden" /><span className="inline-block">ブランド・事業・人の</span><span className="inline-block">可能性をひらく。</span>
             </p>
             <p className="text-base text-charcoal/85 leading-[1.75] w-full max-w-xs sm:max-w-lg mb-10">
               UNFRAMEは、化粧品開発・ブランド支援・法人AI研修を通じて、
-              想いが事業として動き出すまでを伴走する会社です。
+              想いが事業として<span className="inline-block">動き出すまでを</span>伴走する会社です。
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 w-full max-w-xs sm:max-w-none">
               <Link href="/cosmetics">

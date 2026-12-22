@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -13,14 +14,14 @@ import AITraining from "./pages/AITraining";
 import Profile from "./pages/Profile";
 import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
-import Contact from "./pages/Contact";
+const Contact = lazy(() => import("./pages/Contact"));
 import Company from "./pages/Company";
 import Privacy from "./pages/Privacy";
 import ScrollToTop from "./components/ScrollToTop";
-import CosmeticsLP from "./pages/CosmeticsLP";
-import AITrainingLP from "./pages/AITrainingLP";
+const CosmeticsLP = lazy(() => import("./pages/CosmeticsLP"));
+const AITrainingLP = lazy(() => import("./pages/AITrainingLP"));
 import AIJournal from "./pages/AIJournal";
-import AIJournalDetail from "./pages/AIJournalDetail";
+const AIJournalDetail = lazy(() => import("./pages/AIJournalDetail"));
 import SEO from "./components/SEO";
 
 function Router() {
@@ -29,6 +30,7 @@ function Router() {
       <Navigation />
       <SEO />
       <ScrollToTop />
+      <Suspense fallback={<main className="min-h-screen pt-32 container" aria-busy="true">読み込み中…</main>}>
       <Switch>
         <Route path={"/"} component={Home} />
         <Route path={"/about"} component={About} />
@@ -47,6 +49,7 @@ function Router() {
         <Route path={"/404"} component={NotFound} />
         <Route component={NotFound} />
       </Switch>
+      </Suspense>
       <Footer />
     </>
   );
