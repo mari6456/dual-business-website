@@ -16,12 +16,12 @@ const { build } = await import("esbuild");
 const result = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/seo.ts")], bundle: true, write: false, platform: "node", format: "esm"});
 const { getSeoForPath, pageSeo, getJsonLdForPath } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
 const newsResult = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/newsData.ts")], bundle: true, write: false, platform: "node", format: "esm"});
-const { newsData, publishedNews } = await import(`data:text/javascript;base64,${Buffer.from(newsResult.outputFiles[0].text).toString("base64")}`);
-const journalResult = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/aiJournalData.ts")], bundle: true, write: false, platform: "node", format: "esm"});
+const { publishedNews } = await import(`data:text/javascript;base64,${Buffer.from(newsResult.outputFiles[0].text).toString("base64")}`);
+const journalResult = await build({entryPoints: [path.resolve(__dirname, "../client/src/lib/journalPublic.ts")], bundle: true, write: false, platform: "node", format: "esm"});
 const { aiJournalData } = await import(`data:text/javascript;base64,${Buffer.from(journalResult.outputFiles[0].text).toString("base64")}`);
 const pages = Object.values(pageSeo).map(page => ({...page, h1: page.fallbackTitle ?? page.title, body: page.fallbackText ?? page.description}));
 
-const newsItems = newsData.map(item => ({...item, date: item.date.replaceAll(".", "-"), h1: item.title, body: item.content, description: item.excerpt}));
+const newsItems = publishedNews.map(item => ({...item, date: item.date.replaceAll(".", "-"), h1: item.title, body: item.content, description: item.excerpt}));
 const journalItems = aiJournalData.map(item => ({...item, date: item.date.replaceAll(".", "-"), h1: item.title, body: item.content, description: item.excerpt}));
 
 const allPages = [
@@ -151,7 +151,7 @@ function sectionsMarkup(page) {
       ...sections,
       {
         h2: "最新記事",
-        items: journalItems.map((item) => `${item.date}：${item.title}`),
+        articles: journalItems,
       },
     ];
   }
@@ -160,7 +160,9 @@ function sectionsMarkup(page) {
     .map((section) => {
       const heading = `<h2 style="font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 500; margin-top: 2.5em;">${escapeHtml(section.h2)}</h2>`;
       const text = section.text ? `<p>${escapeHtml(section.text)}</p>` : "";
-      const list = section.items
+      const list = section.articles
+        ? `<ul>${section.articles.map(item => `<li>${escapeHtml(item.date)} <a href="/ai-journal/${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a></li>`).join("")}</ul>`
+        : section.items
         ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
         : "";
       return `${heading}${text}${list}`;
@@ -169,7 +171,7 @@ function sectionsMarkup(page) {
 }
 
 function fallbackMarkup(page) {
-  return `<div id="root"><main class="seo-fallback" style="max-width: 880px; margin: 96px auto; padding: 0 24px; font-family: 'Noto Sans JP', sans-serif; line-height: 1.9; color: #1f1f1f;"><p style="letter-spacing: .18em; color: #b06f6f; font-size: 12px;">UNFRAME</p><h1 style="font-family: 'Shippori Mincho', serif; font-size: clamp(32px, 6vw, 56px); font-weight: 500; line-height: 1.35;">${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.body)}</p>${sectionsMarkup(page)}<nav aria-label="ページ一覧">${pages.map(item => `<p><a href="${item.path}">${escapeHtml(item.h1)}</a></p>`).join("")}</nav></main></div>`;
+  return `<div id="root"><main class="seo-fallback" style="max-width: 880px; margin: 0 auto; padding: 96px 24px; font-family: 'Noto Sans JP', sans-serif; line-height: 1.9; color: #1f1f1f;"><p style="letter-spacing: .18em; color: #b06f6f; font-size: 12px;">UNFRAME</p><h1 style="font-family: 'Shippori Mincho', serif; font-size: clamp(32px, 6vw, 56px); font-weight: 500; line-height: 1.35;">${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.body)}</p>${sectionsMarkup(page)}<nav aria-label="ページ一覧">${pages.map(item => `<p><a href="${item.path}">${escapeHtml(item.h1)}</a></p>`).join("")}</nav></main></div>`;
 }
 
 function outputPathForRoute(routePath) {

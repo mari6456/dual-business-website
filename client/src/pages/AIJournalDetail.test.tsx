@@ -28,8 +28,9 @@ describe("published Journal Markdown", () => {
     expect(html).not.toContain('href="javascript:');
     expect(html).not.toContain("<script>");
   });
-  it("renders all 54 existing articles without changing their content", () => {
-    expect(aiJournalData).toHaveLength(54);
+  it("renders all existing articles without changing their content", () => {
+    expect(aiJournalData.length).toBeGreaterThanOrEqual(72);
+    expect(new Set(aiJournalData.map(a => a.id)).size).toBe(aiJournalData.length);
     for (const item of aiJournalData) expect(render(item.content).length).toBeGreaterThan(0);
   });
 });

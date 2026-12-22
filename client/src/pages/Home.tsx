@@ -44,14 +44,14 @@ export default function Home() {
           {HERO_SLIDES.map((slide, index) => (
             <img
               key={index}
-              src={slide.src}
+              src={slide.src} width={2048} height={index === 0 ? 1365 : 1152} fetchPriority={index === 0 ? "high" : "auto"}
               alt={slide.alt}
               className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-[1500ms] ease-in-out ${
                 index === currentSlide ? "opacity-100" : "opacity-0"
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-transparent lg:from-white/80 lg:via-white/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/40 lg:to-transparent lg:from-white/80 lg:via-white/40" />
         </div>
 
         {/* Slide indicators */}
@@ -60,7 +60,7 @@ export default function Home() {
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-8 h-[2px] transition-all duration-500 ${
+              className={`w-11 h-11 border-y-[21px] border-transparent bg-clip-padding transition-all duration-500 ${
                 index === currentSlide ? "bg-charcoal w-12" : "bg-charcoal/20"
               }`}
               aria-label={`スライド ${index + 1}`}
@@ -81,10 +81,10 @@ export default function Home() {
               <br />
               事業の力に。
             </h1>
-            <p className="text-lg md:text-xl text-charcoal/70 leading-relaxed max-w-xl mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              美容とAIで、ブランド・事業・人の可能性をひらく。
+            <p className="text-balance text-lg md:text-xl text-charcoal/90 leading-relaxed max-w-xl mb-4" style={{ fontFamily: "var(--font-heading)" }}>
+              美容とAIで、<wbr />ブランド・事業・人の<wbr />可能性をひらく。
             </p>
-            <p className="text-sm text-charcoal/50 leading-relaxed w-full max-w-xs sm:max-w-lg mb-10">
+            <p className="text-base text-charcoal/85 leading-[1.75] w-full max-w-xs sm:max-w-lg mb-10">
               UNFRAMEは、化粧品開発・ブランド支援・法人AI研修を通じて、
               想いが事業として動き出すまでを伴走する会社です。
             </p>
@@ -129,7 +129,7 @@ export default function Home() {
               <h2 className="text-3xl lg:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>ニュース</h2>
             </div>
             <Link href="/news">
-              <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/50 hover:text-rose-gold transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
+              <span className="inline-flex min-h-11 items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/50 hover:text-rose-gold transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
                 ニュース一覧 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
@@ -156,7 +156,7 @@ export default function Home() {
                         <div className="md:w-48 lg:w-56 flex-shrink-0">
                           <div className="aspect-[4/3] overflow-hidden bg-muted">
                             <img
-                              src={item.thumbnail}
+                              width={800} height={600} src={item.thumbnail}
                               loading="lazy"
                               alt={item.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -193,21 +193,21 @@ export default function Home() {
         <div className="container">
           <div className="text-center mb-20 fade-in-up">
             <p className="section-label mb-6" style={{ color: "var(--brand-luster)" }}>Our Services</p>
-            <h2 className="text-4xl lg:text-5xl" style={{ fontFamily: "var(--font-heading)" }}>二つの事業</h2>
+            <h2 className="text-4xl lg:text-5xl" style={{ fontFamily: "var(--font-heading)" }}>美容・化粧品とAI研修</h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-1">
             <Link href="/cosmetics">
               <div className="group relative overflow-hidden min-h-[360px] lg:aspect-[4/3] cursor-pointer fade-in-up">
-                <img loading="lazy" src={IMAGES.pillarCosmetics} alt="化粧品事業" className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                <img width={1200} height={900} loading="lazy" src={IMAGES.pillarCosmetics} alt="化粧品事業" className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-500" />
                 <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12">
                   <p className="text-[0.6rem] tracking-[0.3em] uppercase text-white/60 mb-3" style={{ fontFamily: "var(--font-sub)" }}>Beauty Business</p>
                   <h3 className="text-2xl lg:text-3xl text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>美容・化粧品事業</h3>
-                  <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-md">
+                  <p className="text-base text-white/90 leading-[1.75] mb-4 max-w-md">
                     ブランドの構想整理から商品企画、OEM選定、製造進行まで一貫支援。商品企画とブランドづくりを支援します。
                   </p>
-                  <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-white/80 group-hover:text-rose-gold transition-colors duration-300" style={{ fontFamily: "var(--font-sub)" }}>
+                  <span className="inline-flex min-h-11 items-center gap-2 text-xs tracking-[0.15em] uppercase text-white/80 group-hover:text-rose-gold transition-colors duration-300" style={{ fontFamily: "var(--font-sub)" }}>
                     事業内容を見る <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -216,15 +216,15 @@ export default function Home() {
 
             <Link href="/ai-training">
               <div className="group relative overflow-hidden min-h-[360px] lg:aspect-[4/3] cursor-pointer fade-in-up">
-                <img loading="lazy" src={PHOTOS.team.group5} alt="AI研修事業" className="absolute inset-0 w-full h-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-105" />
+                <img width={2048} height={1152} loading="lazy" src={PHOTOS.team.group5} alt="AI研修事業" className="absolute inset-0 w-full h-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-500" />
                 <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12">
                   <p className="text-[0.6rem] tracking-[0.3em] uppercase text-white/60 mb-3" style={{ fontFamily: "var(--font-sub)" }}>AI & Digital</p>
                   <h3 className="text-2xl lg:text-3xl text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>AI研修・デジタル支援</h3>
-                  <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-md">
+                  <p className="text-base text-white/90 leading-[1.75] mb-4 max-w-md">
                     経営者向けAI顧問、法人研修、セミナー開催。実務に合わせたAI・デジタル活用を支援します。
                   </p>
-                  <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-white/80 group-hover:text-rose-gold transition-colors duration-300" style={{ fontFamily: "var(--font-sub)" }}>
+                  <span className="inline-flex min-h-11 items-center gap-2 text-xs tracking-[0.15em] uppercase text-white/80 group-hover:text-rose-gold transition-colors duration-300" style={{ fontFamily: "var(--font-sub)" }}>
                     事業内容を見る <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -278,7 +278,7 @@ export default function Home() {
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-2 image-reveal fade-in-up">
-              <img loading="lazy" src={PHOTOS.white.portrait} alt="河原田茉莉" className="w-full aspect-[3/4] object-cover object-top" />
+              <img width={2048} height={1365} loading="lazy" src={PHOTOS.white.portrait} alt="河原田茉莉" className="w-full aspect-[3/4] object-cover object-top" />
             </div>
             <div className="lg:col-span-3 fade-in-up">
               <p className="section-label mb-6">Representative Profile</p>
@@ -296,7 +296,7 @@ export default function Home() {
                 ))}
               </div>
               <Link href="/profile">
-                <span className="inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-rose-gold hover:text-foreground transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
+                <span className="inline-flex min-h-11 items-center gap-2 text-xs tracking-[0.15em] uppercase text-rose-gold hover:text-foreground transition-colors duration-300 cursor-pointer" style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}>
                   代表プロフィールを見る <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>

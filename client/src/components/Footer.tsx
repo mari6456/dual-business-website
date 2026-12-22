@@ -9,7 +9,7 @@ export default function Footer() {
             <Link href="/" aria-label="UNFRAME ホーム">
               <span className="brand-logo-frame brand-logo-frame--footer mb-5" aria-hidden="true">
                 <img
-                  src="/images/brand/unframe-logo-reverse.svg"
+                  width={1800} height={450} src="/images/brand/unframe-logo-reverse.svg"
                   alt=""
                   className="brand-logo-image"
                 />
@@ -24,12 +24,12 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-12 lg:gap-16">
             <div>
-              <h4
+              <h3
                 className="text-[0.65rem] tracking-[0.2em] uppercase text-white/40 mb-5"
                 style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}
               >
                 Services
-              </h4>
+              </h3>
               <div className="space-y-3">
                 <Link href="/cosmetics">
                   <span className="block text-sm text-white/60 hover:text-rose-gold transition-colors duration-300 cursor-pointer">
@@ -45,12 +45,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4
+              <h3
                 className="text-[0.65rem] tracking-[0.2em] uppercase text-white/40 mb-5"
                 style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}
               >
                 Company
-              </h4>
+              </h3>
               <div className="space-y-3">
                 <Link href="/about">
                   <span className="block text-sm text-white/60 hover:text-rose-gold transition-colors duration-300 cursor-pointer">
@@ -91,12 +91,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4
+              <h3
                 className="text-[0.65rem] tracking-[0.2em] uppercase text-white/40 mb-5"
                 style={{ fontFamily: "var(--font-sub)", fontWeight: 500 }}
               >
                 Connect
-              </h4>
+              </h3>
               <div className="space-y-3">
                 <a
                   href="https://www.instagram.com/mari_partner/"

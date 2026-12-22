@@ -4,7 +4,7 @@ import {
   AI_JOURNAL_CATEGORIES,
   type AIJournalCategory,
   aiJournalData,
-} from "@/lib/aiJournalData";
+} from "@/lib/journalPublic";
 import { ArrowRight } from "lucide-react";
 
 type Filter = "all" | AIJournalCategory;

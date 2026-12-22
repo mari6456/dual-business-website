@@ -1,6 +1,6 @@
 import { BEAUTY_CATEGORIES } from "./beautyExperience";
 import { newsData } from "./newsData";
-import { aiJournalData } from "./aiJournalData";
+import { aiJournalData } from "./journalPublic";
 
 export const SITE_URL = "https://www.unframelife.com";
 export const SITE_NAME = "株式会社UNFRAME";
@@ -48,7 +48,7 @@ export const pageSeo: Record<string, SeoConfig> = {
   "/": {
     title: "株式会社UNFRAME｜化粧品開発・ブランド支援・法人AI研修",
     description:
-      "株式会社UNFRAMEは、化粧品の商品企画・ブランド開発支援と、法人向けAI研修・デジタル活用支援を提供します。代表は薬剤師・事業構想修士の河原田茉莉。",
+      "株式会社UNFRAMEは、化粧品の商品企画・ブランド開発支援と、法人向けAI研修・デジタル活用支援を提供します。商品化までの伴走や、業務に合わせた研修をご相談いただけます。代表は薬剤師・事業構想修士の河原田茉莉。",
     path: "/",
     fallbackTitle: "自由な生き方を、事業の力に。",
     fallbackText:
@@ -146,7 +146,7 @@ for (const [path, title, description] of [
   pageSeo[path] = {title: `${title}｜株式会社UNFRAME`, description, path, fallbackTitle: title, fallbackText: description};
 }
 
-for (const path of ["/cosmetics", "/lp/cosmetics-development"]) {
+for (const path of ["/cosmetics"]) {
   const description = `${BEAUTY_CATEGORIES.join("、")}などの企画・開発経験を活かし、ブランドづくりと商品開発を支援します。`;
   pageSeo[path] = {...pageSeo[path], description, fallbackText: description};
 }
@@ -250,7 +250,7 @@ export function getBaseJsonLd() {
 
 export function getJsonLdForPath(path: string) {
   const seo = getSeoForPath(path);
-  const jsonLd = getBaseJsonLd();
+  const jsonLd: Record<string, unknown>[] = getBaseJsonLd();
 
   if (normalizePath(path) === "/profile") {
     jsonLd.push({
@@ -366,5 +366,15 @@ export function getJsonLdForPath(path: string) {
     }
   }
 
+  if (seo.path === "/lp/ai-training") {
+    jsonLd.push({"@context":"https://schema.org", "@type":"Service", name:"法人AI研修",
+      url:absoluteUrl(seo.path), provider:{"@type":"Organization",name:SITE_NAME,url:SITE_URL}});
+  }
+  if (seo.type === "article") {
+    const journal = seo.path.startsWith("/ai-journal/");
+    jsonLd.push({"@context":"https://schema.org","@type":"BreadcrumbList",
+      itemListElement: [["ホーム","/"],journal ? ["AI Journal","/ai-journal"] : ["ニュース","/news"],[seo.fallbackTitle ?? seo.title,seo.path]]
+        .map(([name,url],i) => ({"@type":"ListItem",position:i+1,name,item:absoluteUrl(url)}))});
+  }
   return jsonLd;
 }

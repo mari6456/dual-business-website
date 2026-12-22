@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { Streamdown } from "streamdown";
 import { Link, useLocation } from "wouter";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { AI_JOURNAL_CATEGORIES, aiJournalData } from "@/lib/aiJournalData";
+import { ArrowUpRight } from "lucide-react";
+import { AI_JOURNAL_CATEGORIES, aiJournalData, relatedArticle } from "@/lib/journalPublic";
 
 export function ArticleBody({ content }: { content: string }) {
   return (
@@ -28,6 +28,7 @@ export function ArticleBody({ content }: { content: string }) {
 
 export default function AIJournalDetail({ id }: { id?: string }) {
   const [, setLocation] = useLocation();
+  const related = relatedArticle(id ?? "");
   const item = aiJournalData.find((article) => article.id === id);
 
   useEffect(() => {
@@ -40,11 +41,9 @@ export default function AIJournalDetail({ id }: { id?: string }) {
   return (
     <main className="min-h-screen pt-20 lg:pt-24">
       <article className="container max-w-3xl py-12 lg:py-20">
-        <Link href="/ai-journal">
-          <span className="mb-10 inline-flex items-center gap-2 text-sm text-foreground/50 hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> AI Journalへ戻る
-          </span>
-        </Link>
+        <nav aria-label="パンくず" className="flex items-center gap-3 text-sm text-foreground/75 mb-6">
+          <Link className="py-3" href="/">ホーム</Link> / <Link className="py-3" href="/ai-journal">AI Journal</Link> / <span aria-current="page">記事</span>
+        </nav>
 
         <div className="mb-6 flex flex-wrap items-center gap-3 text-xs text-foreground/45">
           <time>{item.date}</time>
@@ -59,6 +58,7 @@ export default function AIJournalDetail({ id }: { id?: string }) {
         </p>
 
         <ArticleBody content={item.content} />
+        {related && <aside className="mt-10 border-t pt-6">関連記事　<Link className="underline underline-offset-4" href={`/ai-journal/${related.id}`}>{related.title}</Link></aside>}
 
         {item.sources.length > 0 && (
           <section className="mt-14 border-t border-border/60 pt-8">

@@ -40,12 +40,9 @@ export default function NewsDetail({ id }: { id?: string }) {
     <div className="min-h-screen">
       {/* Back */}
       <div className="container pt-28 lg:pt-32">
-        <Link href="/news">
-          <span className="inline-flex items-center gap-2 text-sm text-foreground/50 hover:text-foreground transition-colors cursor-pointer">
-            <ArrowLeft className="w-4 h-4" />
-            ニュース一覧へ戻る
-          </span>
-        </Link>
+        <nav aria-label="パンくず" className="flex items-center gap-3 text-sm text-foreground/75 mb-6">
+          <Link className="py-3" href="/">ホーム</Link> / <Link className="py-3" href="/news">ニュース</Link> / <span aria-current="page">記事</span>
+        </nav>
       </div>
 
       <article className="container py-12 max-w-3xl mx-auto">

@@ -214,6 +214,14 @@ export const newsData: NewsItem[] = [
 ];
 
 const PUBLISHED_IDS = [
+  "2025-12-imsi-branding",
+  "2025-11-branding-lecture-1500",
+  "2025-11-innovator-talk",
+  "2025-11-mirai-ai",
+  "2025-10-of-brand-debut",
+  "2025-10-new-brand",
+  "2025-09-care-ai",
+
   "2026-12-digi-mado",
   "2026-12-moonshot-ai-program",
   "2026-12-aismiley-chatgpt-leader",

@@ -71,7 +71,7 @@ export default function Navigation() {
               </span>
               <span className="block sm:hidden brand-mark-frame" aria-hidden="true">
                 <img
-                  src="/images/brand/unframe-mark-primary.svg"
+                  width={720} height={450} src="/images/brand/unframe-mark-primary.svg"
                   alt=""
                   className={`brand-mark-image ${usesDarkHeroHeader ? "brand-mark-image--reverse" : ""}`}
                 />
@@ -99,7 +99,7 @@ export default function Navigation() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className={`lg:hidden p-2 ${usesDarkHeroHeader ? "text-white" : ""}`}
+              className={`lg:hidden p-2.5 ${usesDarkHeroHeader ? "text-white" : ""}`}
               aria-label={isMobileOpen ? "メニューを閉じる" : "メニューを開く"}
               aria-expanded={isMobileOpen}
               aria-controls="mobile-navigation"
