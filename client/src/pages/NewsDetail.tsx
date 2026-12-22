@@ -134,6 +134,12 @@ export default function NewsDetail({ id }: { id?: string }) {
           })}
         </div>}
 
+        {item.videos && <section className="mt-10 border-t border-border/30 pt-8">
+          <h2 className="text-xl mb-4">対談をYouTubeで見る</h2>
+          <ul className="divide-y divide-border/40">{item.videos.map(video =>
+            <li key={video.url}><a className="block py-4 leading-relaxed underline underline-offset-4 hover:text-primary" href={video.url} target="_blank" rel="noopener noreferrer">{video.label} ↗</a></li>
+          )}</ul>
+        </section>}
         {!item.release && item.source && (
           <div className="mt-10 pt-8 border-t border-border/30">
             <p className="text-xs text-foreground/40 mb-3 uppercase tracking-widest">Related Link</p>

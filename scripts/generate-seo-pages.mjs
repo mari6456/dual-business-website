@@ -30,6 +30,7 @@ const allPages = [
     path: `/news/${item.id}`,
     ...getSeoForPath(`/news/${item.id}`),
     h1: item.title,
+    videos: item.videos,
     body: item.body.replace(/@figure:\d+/g, ""),
     type: "article",
     date: item.date,
@@ -156,7 +157,8 @@ function sectionsMarkup(page) {
     ];
   }
 
-  return links + sections
+  const videos = page.videos?.map(video => `<p><a href="${escapeHtml(video.url)}">${escapeHtml(video.label)}</a></p>`).join("") ?? "";
+  return links + videos + sections
     .map((section) => {
       const heading = `<h2 style="font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 500; margin-top: 2.5em;">${escapeHtml(section.h2)}</h2>`;
       const text = section.text ? `<p>${escapeHtml(section.text)}</p>` : "";
